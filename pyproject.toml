@@ -1,0 +1,9 @@
+[project]
+name = "localops"
+version = "0.1.0"
+description = "LocalOps: a fully local personal work assistant (HTTP API + MCP server + Ollama tool-calling agent)"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

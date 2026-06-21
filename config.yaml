@@ -1,0 +1,55 @@
+# config.yaml — local setup for LocalOps.
+#
+# Loaded automatically by launcher.bat, or by running any entrypoint module
+# directly with `python -m ...`:
+#   python -m adapters.inbound.http.main
+#   python -m mcp_server.adapters.inbound.server
+#   python -m agent.cli "..."
+#   python -m agent.tui
+#
+# It is NOT read if you start the API with a bare `uvicorn
+# adapters.inbound.http.main:app ...` instead of `python -m
+# adapters.inbound.http.main` — those two commands do the exact same thing,
+# but only the second one runs this file's loader first. Either way, real
+# environment variables (and anything already exported from a .env file)
+# always take precedence over what's written here — this file only fills in
+# values nobody has already set.
+
+ollama:
+  host: http://localhost:11434
+
+  # Pick which entry under `models:` below is actually used.
+  active_model: qwen3.5
+
+  # Local models known to work well with this project's tool-calling agent.
+  # Add your own entry here after `ollama pull <model>`.
+  # `supports_native_tool_calling` is informational only — the agent already
+  # detects this automatically, per response, regardless of what's written
+  # here (see docs/08-ollama-tool-calling-agent.md) — it's documented per
+  # model just so you know what behavior to expect.
+  models:
+    qwen3.5:
+      name: qwen3.5:9b
+      supports_native_tool_calling: true
+      notes: Default. Good balance of speed and tool-calling reliability.
+    mistral:
+      name: mistral:latest
+      supports_native_tool_calling: true
+      notes: Also works well; slightly different phrasing style than qwen3.5.
+    fallback_example:
+      name: llama3.2:1b
+      supports_native_tool_calling: false
+      notes: >
+        Example of a model without native tool calling. The agent falls back
+        to the JSON tool-call protocol automatically for models like this —
+        no config change needed beyond picking it as active_model.
+
+api:
+  base_url: http://127.0.0.1:8000
+
+storage:
+  workspace_data_path: ./data/workspace.json
+
+app:
+  # Set to false to suppress the CLI/TUI startup banner.
+  show_banner: true
